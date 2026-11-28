@@ -1,262 +1,98 @@
-# FlyRank.ai Internship --- Backend AI Engineering (Node.js)
+# Backend & AI Development Journey
 
-A record of my learning journey, practical assignments, and capstone
-project completed during the **FlyRank.ai remote, self-paced
-internship** in the **Backend AI Engineering** track.
+A portfolio of web development projects documenting my growth in backend
+engineering and applied AI. The projects progress from REST API fundamentals
+to database-backed services, authentication, AI-assisted workflows, report
+generation, and image analysis.
 
-> **Status:** Capstone submitted and currently under review.\
-> **Focus:** Backend development with Node.js and Express, databases,
-> authentication, AI API integration, validation, testing, and API
-> documentation.
+> **Milestone:** I have completed the FlyRank.ai Backend AI Engineering
+> internship. My capstone project was approved, and I received the internship
+> completion certificate.
 
-## Table of Contents
+## Project journey
 
--   [About the Internship](#about-the-internship)
--   [Learning Journey](#learning-journey)
--   [Assignments](#assignments)
-    -   [Assignment 1 --- CRUD API](#assignment-1--crud-api)
-    -   [Assignment 2 --- MongoDB and
-        Mongoose](#assignment-2--mongodb-and-mongoose)
-    -   [Assignment 3 --- Supabase
-        Authentication](#assignment-3--supabase-authentication)
-    -   [Assignment 4 --- AI-Powered Support Message
-        Triage](#assignment-4--ai-powered-support-message-triage)
-    -   [Assignment 5 --- PDF Report
-        Generator](#assignment-5--pdf-report-generator)
--   [Capstone Project](#capstone-project)
--   [Technology Stack](#technology-stack)
--   [Key Learnings](#key-learnings)
--   [Repository Contents](#repository-contents)
--   [Acknowledgements](#acknowledgements)
+### 1. Task Management REST API
 
-## About the Internship
+A lightweight Express API for creating, listing, updating, and deleting tasks,
+with interactive Swagger documentation.
 
-I completed the practical assignments in FlyRank.ai's **Backend AI
-Engineering (Node.js)** track. The internship helped me build a
-foundation in server-side JavaScript and progressively apply it to APIs,
-databases, authentication, AI integration, automated testing, and report
-generation.
+**Stack:** Node.js, Express, Swagger UI
 
-The work was completed remotely and at a self-paced schedule. This
-repository serves as a learning record and a place to organize the
-assignment and capstone work associated with the internship.
+[Explore the project](Task%20Management%20REST%20API/README.md)
 
--   **Platform:** [FlyRank.ai
-    Internship](https://internship.flyrank.ai/)
--   **Track:** Backend AI Engineering
--   **Primary language/runtime:** JavaScript with Node.js
--   **Backend framework:** Express.js
--   **Capstone:** Image Relevance & Auto-Tagging
+### 2. Persistent Task Management API
 
-## Learning Journey
+An extension of the task API that persists task data in MongoDB through
+Mongoose, with optional search and completion filters.
 
-The work progressed from foundational backend concepts to more
-integrated applications:
+**Stack:** Node.js, Express, MongoDB, Mongoose
 
-1.  **Node.js and npm fundamentals** --- understanding the runtime,
-    packages, and project setup.
-2.  **JavaScript module systems** --- working with CommonJS and
-    ECMAScript Modules.
-3.  **Express APIs** --- handling requests and responses, routes, and
-    middleware.
-4.  **Database integration** --- connecting backend applications to
-    MongoDB and using Mongoose.
-5.  **Authentication and protected routes** --- integrating Supabase
-    authentication with an Express API.
-6.  **AI API integration** --- connecting an application to the Gemini
-    API for support-message triage.
-7.  **Validation and testing** --- using Zod, Vitest, and Supertest in
-    the AI-powered API assignment.
-8.  **PDF generation and API documentation** --- creating PDF reports
-    and exploring security and documentation tools.
-9.  **Capstone development** --- applying backend and AI integration
-    concepts to an image relevance and auto-tagging project.
+[Explore the project](MongoDB%20Persistent%20Tasks%20API/README.md)
 
-## Assignments
+### 3. Supabase Authentication API
 
-### Assignment 1 --- CRUD API
+An Express API with Supabase-powered signup and login, JWT-protected routes,
+and an interactive API reference.
 
-**Focus:** Node.js, npm, and Express fundamentals.
+**Stack:** Node.js, Express, Supabase Auth
 
-This assignment introduced the structure of a Node.js backend and the
-process of building a CRUD-style API. It provided practical experience
-with Express routes and the request/response cycle.
+[Explore the project](SupaBase%20Authentication%20API/README.md)
 
-**Concepts practised** - Setting up a Node.js project and managing
-packages with npm. - Understanding CommonJS and ECMAScript Modules. -
-Defining API routes and handling HTTP requests and responses. -
-Organizing basic backend logic.
+### 4. AI-Powered Support Message Triage API
 
-### Assignment 2 --- MongoDB and Mongoose
+A support-message triage service that uses Gemini to classify requests and
+validates model responses, with a React demo frontend.
 
-**Focus:** Database connectivity and data operations.
+**Stack:** Node.js, Express, Gemini, Zod, React, Vite
 
-This assignment extended the backend with MongoDB and Mongoose,
-introducing the role of a database in persisting application data.
+[Explore the project](AI%20Support%20Message-Triage/README.md)
 
-**Concepts practised** - Connecting a Node.js application to MongoDB. -
-Understanding Mongoose and model-based data access. - Performing CRUD
-operations against stored data. - Keeping database configuration
-separate from application logic.
+### 5. Background PDF Sales Reporting Service
 
-### Assignment 3 --- Supabase Authentication
+A MongoDB-backed service that queues report jobs, processes them in a
+background worker, and makes generated PDF reports available for download.
 
-**Project:** `assignment-3-auth-login-protect`\
-**Focus:** Secure Express API with Supabase authentication and protected
-routes.
+**Stack:** Node.js, Express, MongoDB, PDFKit
 
-This assignment focused on adding authentication to an Express API and
-restricting access to protected routes.
+[Explore the project](Background%20PDF%20Sales%20Reporting/README.md)
 
-**Technologies and concepts** - Express.js - Supabase JavaScript client
-(`@supabase/supabase-js`) - Environment configuration with `dotenv` -
-Login/authentication flow and protected endpoints - ES Modules
-(`"type": "module"`) - Development workflow using Node.js watch mode
+### 6. AI Image Relevance & Auto-Tagging API
 
-**Learning outcome:** Understanding how authentication fits into an API
-and why protected routes must verify access rather than assume that a
-request is trusted.
+An image-analysis backend that classifies images, generates embeddings, ranks
+image candidates for articles, and guards against mismatches.
 
-### Assignment 4 --- AI-Powered Support Message Triage
+**Stack:** Node.js, Express, Gemini, MongoDB, Zod
 
-**Focus:** Integrating the Gemini API into an application workflow.
+[Explore the project](AI%20Image%20Relevance%20Auto-Tagging/README.md)
 
-This assignment involved a support-message triage API powered by the
-Gemini API. The project also included a React/Vite frontend and tools
-for validating data and testing API behaviour.
+## What this journey covers
 
-**Technologies** - Node.js and Express.js - Gemini API - Zod for schema
-validation - React and Vite - Vitest and Supertest for testing
+- Designing REST APIs and handling HTTP requests.
+- Persisting application data with MongoDB and Mongoose.
+- Adding authentication and protecting API routes.
+- Integrating AI providers and validating structured model output.
+- Testing services and documenting endpoints.
+- Processing background jobs and generating downloadable reports.
+- Applying embeddings and relevance checks to image discovery.
 
-**Concepts practised** - Calling an external AI API from a backend
-service. - Structuring and validating application data. - Connecting a
-frontend to backend functionality. - Testing code and HTTP endpoints. -
-Considering how an application should handle unexpected or invalid
-inputs.
+## Running a project
 
-### Assignment 5 --- PDF Report Generator
+Each project has its own dependencies, scripts, and configuration. Open its
+folder and README for project-specific instructions. In general:
 
-**Focus:** Generating PDF reports in a backend application.
+1. Install Node.js, and any additional services listed in the project README.
+2. Change into the project folder.
+3. Install dependencies with `npm install`.
+4. Create a local `.env` file using `.env.example` when provided, then set the
+   required values.
+5. Run the scripts documented in the project README.
 
-This assignment brought together backend routes, data access, document
-generation, security-related middleware, and API documentation.
-
-**Technologies** - Node.js and Express.js - MongoDB Node.js driver -
-PDFKit - Helmet - Swagger UI Express - Node.js test runner
-
-**Concepts practised** - Generating PDF documents programmatically. -
-Working with data from MongoDB. - Adding security-related HTTP headers
-with Helmet. - Documenting API endpoints with Swagger UI. - Using tests
-to check application behaviour.
-
-## Capstone Project
-
-### Image Relevance & Auto-Tagging
-
-**Status:** Submitted to FlyRank.ai and currently under review.
-
-The capstone focuses on using AI to help analyse images and produce
-useful descriptive metadata. The intended purpose of auto-tagging is to
-make images easier to categorize and discover. Image relevance is the
-related task of assessing how well an image matches a given topic or
-query.
-
-The project was selected as the capstone for the Backend AI Engineering
-track and developed with the assistance of Cursor AI.
-
-**Planned/core technical areas** - Node.js and Express.js for backend
-API functionality. - Gemini API for AI-assisted image analysis. - Zod
-for validating structured data. - MongoDB for persisting analysis
-records. - API request/response handling and error management.
-
-> The precise feature set, endpoint names, and implementation details
-> should be taken from the submitted source code. This README
-> intentionally does not claim specific routes, evaluation scores,
-> deployment URLs, or results that are not documented here.
-
-## Technology Stack
-
-  Area                      Technologies / Tools
-  ------------------------- -------------------------------------------
-  Language and runtime      JavaScript, Node.js
-  Package management        npm
-  Backend                   Express.js
-  Database                  MongoDB, Mongoose, MongoDB Node.js driver
-  Authentication            Supabase
-  AI integration            Gemini API
-  Validation                Zod
-  Frontend (Assignment 4)   React, Vite
-  Testing                   Vitest, Supertest, Node.js test runner
-  PDF generation            PDFKit
-  Security middleware       Helmet
-  API documentation         Swagger UI Express
-  Development assistance    Cursor AI
-
-*Not every technology above is used in every assignment; the stack
-varies by project.*
-
-## Key Learnings
-
-Through the assignments and capstone, I gained practical experience
-with:
-
--   Building and organizing Node.js applications.
--   Creating REST-style APIs with Express.
--   Working with asynchronous backend operations and external services.
--   Connecting applications to MongoDB and modelling stored data.
--   Implementing authentication-aware API routes.
--   Integrating an AI API into a backend workflow.
--   Validating data and testing endpoints.
--   Generating downloadable documents such as PDF reports.
--   Documenting APIs and considering backend security.
--   Using an AI coding assistant as a development aid while reviewing
-    and understanding the generated code.
-
-## Repository Contents
-
-This repository contains my internship learning materials and project
-work. The exact folder names and contents may evolve as the projects are
-organized.
-
-Typical sections include:
-
--   Assignment 1: CRUD API
--   Assignment 2: MongoDB and Mongoose
--   Assignment 3: Supabase authentication and protected routes
--   Assignment 4: Gemini-powered support-message triage
--   Assignment 5: PDF report generator
--   Capstone: Image Relevance & Auto-Tagging
-
-Please open each assignment's own folder and README (if available) for
-its setup instructions, environment variables, scripts, and
-implementation details.
-
-## Running a Project
-
-Each assignment may have different dependencies, scripts, and
-configuration requirements. In general:
-
-1.  Open the folder for the project you want to run.
-2.  Read that folder's README and inspect its `package.json`.
-3.  Install its dependencies with `npm install`.
-4.  Configure the required environment variables in a local `.env` file,
-    using the project's example configuration if provided.
-5.  Run the script defined in that project's `package.json`.
-
-**Security note:** Never commit API keys, database credentials, access
-tokens, or other secrets to GitHub. Keep them in local environment
-variables and provide only placeholder values in example configuration
-files.
+Never commit API keys, database credentials, access tokens, or other secrets.
+Keep them in local environment variables and use placeholder values in example
+configuration files.
 
 ## Acknowledgements
 
-Thanks to **FlyRank.ai** for providing the internship track and
-practical assignments. This experience helped me connect backend
-development fundamentals with authentication, databases, AI API
-integration, testing, and document generation.
-
-------------------------------------------------------------------------
-
-*This README summarizes my internship learning journey. Project-specific
-implementation details and the final capstone review status may be
-updated as needed.*
+I am grateful to **FlyRank.ai** for the Backend AI Engineering internship and
+the opportunity to build practical web development projects as part of my
+learning journey.

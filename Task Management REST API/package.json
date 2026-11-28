@@ -1,0 +1,20 @@
+{
+  "name": "task-management-rest-api",
+  "version": "1.0.0",
+  "description": "Task management REST API for creating, reading, updating, and deleting tasks.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node --test"
+  },
+  "keywords": [],
+  "author": "Shahzaib Afzal",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "swagger-ui-express": "^5.0.1",
+    "yamljs": "^0.3.0"
+  }
+}
