@@ -68,7 +68,7 @@ app.post("/reports/:id/retry", async (req, res, next) => {
 });
 
 app.use((error, req, res, next) => {
-  const status = error.statusCode || (error.message.startsWith("Invalid") || error.message.includes("must be") ? 400 : 500);
+  const status = error.statusCode || error.status || (error.message.startsWith("Invalid") || error.message.includes("must be") ? 400 : 500);
   if (status >= 500) console.error(error);
   res.status(status).json({ error: error.message || "Internal server error" });
 });

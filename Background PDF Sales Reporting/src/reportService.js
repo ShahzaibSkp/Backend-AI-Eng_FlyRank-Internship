@@ -10,12 +10,16 @@ const allowedFormats = new Set(["pdf"]);
 
 function parseDate(value, fieldName) {
   if (value === undefined) return undefined;
+  if (typeof value !== "string") throw new Error(`${fieldName} must be a valid ISO date`);
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) throw new Error(`${fieldName} must be a valid ISO date`);
   return date;
 }
 
 function validateReportRequest(input = {}) {
+  if (!input || typeof input !== "object" || Array.isArray(input)) {
+    throw new Error("Request body must be an object");
+  }
   const from = parseDate(input.from, "from");
   const to = parseDate(input.to, "to");
   if (from && to && from > to) throw new Error("from must be before to");
@@ -55,12 +59,19 @@ async function getReport(id) {
 
 async function listReports({ status, limit = 20, skip = 0 } = {}) {
   if (status && !allowedStatuses.has(status)) throw new Error("Invalid report status");
-  const safeLimit = Math.min(Math.max(Number(limit) || 20, 1), 100);
-  const safeSkip = Math.max(Number(skip) || 0, 0);
+  const parsedLimit = Number(limit);
+  const parsedSkip = Number(skip);
+  if (!Number.isSafeInteger(parsedLimit) || parsedLimit < 1) {
+    throw new Error("limit must be a positive integer");
+  }
+  if (!Number.isSafeInteger(parsedSkip) || parsedSkip < 0) {
+    throw new Error("skip must be a non-negative integer");
+  }
+  const safeLimit = Math.min(parsedLimit, 100);
   return getDatabase().collection("reportJobs")
     .find(status ? { status } : {})
     .sort({ createdAt: -1 })
-    .skip(safeSkip)
+    .skip(parsedSkip)
     .limit(safeLimit)
     .toArray();
 }

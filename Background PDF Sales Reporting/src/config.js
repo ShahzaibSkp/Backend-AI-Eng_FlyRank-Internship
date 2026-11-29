@@ -6,8 +6,7 @@ const config = {
   mongoDb: process.env.MONGODB_DB || "report_generator",
   artifactDir: process.env.ARTIFACT_DIR || "./storage/reports",
   reportBaseUrl: process.env.REPORT_BASE_URL || "http://localhost:3000",
-  workerPollMs: Number(process.env.REPORT_WORKER_POLL_MS || 1000),
-  reportSchedule: process.env.REPORT_SCHEDULE || ""
+  workerPollMs: Number(process.env.REPORT_WORKER_POLL_MS || 1000)
 };
 
 if (!Number.isInteger(config.port) || config.port < 1 || config.port > 65535) {
