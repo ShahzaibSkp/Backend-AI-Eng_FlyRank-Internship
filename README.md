@@ -1,86 +1,143 @@
-# Backend & AI Development Journey
+# FlyRank.ai Backend & AI Engineering Internship
 
-A portfolio of web development projects documenting my growth in backend
-engineering and applied AI. The projects progress from REST API fundamentals
-to database-backed services, authentication, AI-assisted workflows, report
-generation, and image analysis.
+A portfolio documenting my completed Backend AI Engineering internship at
+FlyRank.ai through six hands-on projects. The work follows my learning journey
+from building REST APIs to developing database-backed services, authentication,
+AI-powered workflows, background processing, and image relevance systems.
 
-> **Milestone:** I have completed the FlyRank.ai Backend AI Engineering
-> internship. My capstone project was approved, and I received the internship
-> completion certificate.
+> **Internship milestone:** My capstone project was approved, and I received
+> the internship completion certificate.
 
 ## Project journey
 
+The projects are arranged to show how each stage builds on the backend concepts
+introduced in the previous one.
+
 ### 1. Task Management REST API
 
-A lightweight Express API for creating, listing, updating, and deleting tasks,
-with interactive Swagger documentation.
+Built a CRUD API for creating, viewing, updating, and deleting tasks. Added
+request validation, clear HTTP error responses, automated API tests, and
+interactive Swagger documentation.
 
-**Stack:** Node.js, Express, Swagger UI
+**Technologies:** Node.js, Express, Swagger UI, Node.js test runner
 
-[Explore the project](Task%20Management%20REST%20API/README.md)
+[View the project](Task%20Management%20REST%20API/README.md)
 
-### 2. Persistent Task Management API
+### 2. MongoDB Persistent Tasks API
 
-An extension of the task API that persists task data in MongoDB through
-Mongoose, with optional search and completion filters.
+Extended the task service with MongoDB persistence and Mongoose models. Added
+search and completion filters, reliable task IDs, database-backed validation,
+and API tests.
 
-**Stack:** Node.js, Express, MongoDB, Mongoose
+**Technologies:** Node.js, Express, MongoDB, Mongoose, dotenv
 
-[Explore the project](MongoDB%20Persistent%20Tasks%20API/README.md)
+[View the project](MongoDB%20Persistent%20Tasks%20API/README.md)
 
 ### 3. Supabase Authentication API
 
-An Express API with Supabase-powered signup and login, JWT-protected routes,
-and an interactive API reference.
+Integrated Supabase Auth for signup and login, added bearer-token-protected
+routes, and documented the authentication flow with Swagger.
 
-**Stack:** Node.js, Express, Supabase Auth
+**Technologies:** Node.js, Express, Supabase Auth, JWT access tokens,
+OpenAPI/Swagger
 
-[Explore the project](SupaBase%20Authentication%20API/README.md)
+[View the project](SupaBase%20Authentication%20API/README.md)
 
-### 4. AI-Powered Support Message Triage API
+### 4. AI-Powered Support Message Triage
 
-A support-message triage service that uses Gemini to classify requests and
-validates model responses, with a React demo frontend.
+Connected an API to Google Gemini to classify support messages. Used Zod to
+validate structured model output, added timeouts and retries for transient
+provider failures, and built a React demo frontend. The backend keeps the
+provider API key off the browser and also supports OpenAI-compatible providers.
 
-**Stack:** Node.js, Express, Gemini, Zod, React, Vite
+**Technologies:** Node.js, Express, Google Gemini, OpenAI-compatible APIs,
+Zod, React, Vite, Vitest, Supertest
 
-[Explore the project](AI%20Support%20Message-Triage/README.md)
+[View the project](AI%20Support%20Message-Triage/README.md)
 
-### 5. Background PDF Sales Reporting Service
+### 5. Background PDF Sales Reporting
 
-A MongoDB-backed service that queues report jobs, processes them in a
-background worker, and makes generated PDF reports available for download.
+Built a MongoDB-backed reporting service that queues report jobs, processes
+them with a background worker, tracks job status and failures, and creates
+downloadable PDF reports.
 
-**Stack:** Node.js, Express, MongoDB, PDFKit
+**Technologies:** Node.js, Express, MongoDB, PDFKit, background workers,
+Swagger UI, Node.js test runner
 
-[Explore the project](Background%20PDF%20Sales%20Reporting/README.md)
+[View the project](Background%20PDF%20Sales%20Reporting/README.md)
 
-### 6. AI Image Relevance & Auto-Tagging API
+### 6. AI Image Relevance & Auto-Tagging
 
-An image-analysis backend that classifies images, generates embeddings, ranks
-image candidates for articles, and guards against mismatches.
+Developed the capstone backend to classify images, validate AI-generated tags,
+create embeddings, rank image candidates for articles, and flag mismatches.
+Added retryable classification jobs, review endpoints, cost records, and an
+evaluation script.
 
-**Stack:** Node.js, Express, Gemini, MongoDB, Zod
+**Technologies:** Node.js, Express, Google Gemini, MongoDB, Zod, embeddings,
+similarity ranking, Vitest
 
-[Explore the project](AI%20Image%20Relevance%20Auto-Tagging/README.md)
+[View the project](AI%20Image%20Relevance%20Auto-Tagging/README.md)
 
-## What this journey covers
+## What I learned
 
-- Designing REST APIs and handling HTTP requests.
-- Persisting application data with MongoDB and Mongoose.
-- Adding authentication and protecting API routes.
-- Integrating AI providers and validating structured model output.
-- Testing services and documenting endpoints.
-- Processing background jobs and generating downloadable reports.
-- Applying embeddings and relevance checks to image discovery.
+### Backend engineering
 
-## Running a project
+- Design REST endpoints for CRUD operations and domain-specific workflows.
+- Validate request bodies and query parameters, and return meaningful HTTP
+  status codes for invalid input, missing resources, and service failures.
+- Separate routes, application logic, configuration, persistence, and provider
+  integrations into maintainable modules.
+- Document and explore APIs using OpenAPI and Swagger UI.
+- Configure services with environment variables and keep credentials out of
+  frontend code and committed configuration.
+
+### Databases and authentication
+
+- Model and persist application data with MongoDB, using both Mongoose and the
+  native MongoDB driver.
+- Work with database-backed filtering, atomic ID allocation, job state, and
+  data seeding.
+- Integrate a managed identity provider with Supabase Auth and protect API
+  routes using bearer access tokens.
+
+### Applied AI
+
+- Integrate Gemini and OpenAI-compatible model APIs into backend workflows.
+- Request structured model responses and validate them with Zod before using
+  them in application logic.
+- Handle timeouts, retries, transient provider errors, confidence thresholds,
+  and rejected or malformed model responses.
+- Use embeddings and similarity ranking to connect article content with
+  relevant images, and apply mismatch checks before making recommendations.
+- Track AI operation costs and evaluate outcomes against a labeled demo set.
+
+### Production-minded workflows and testing
+
+- Run long-running work outside the request-response cycle with a background
+  worker and persisted job states.
+- Generate and serve PDF artifacts while keeping file data separate from job
+  metadata.
+- Test API behavior with Node.js's test runner, Vitest, and Supertest where
+  included in a project.
+- Build and run a small React/Vite frontend that communicates with a backend
+  API without exposing server-side secrets.
+
+## Technology overview
+
+- **Languages and runtime:** JavaScript, Node.js
+- **Backend:** Express, REST APIs, OpenAPI/Swagger
+- **Data and identity:** MongoDB, Mongoose, Supabase Auth, JWT
+- **AI and validation:** Google Gemini, OpenAI-compatible APIs, embeddings,
+  similarity ranking, Zod
+- **Frontend and tools:** React, Vite, PDFKit, Vitest, Supertest, dotenv
+
+## Run a project
 
 Each project has its own dependencies, scripts, and configuration. Open its
-folder and README for project-specific instructions. In general:
+folder and README for project-specific setup instructions. In general:
 
-1. Install Node.js, and any additional services listed in the project README.
+1. Install the Node.js version and any services listed in that project's
+   README.
 2. Change into the project folder.
 3. Install dependencies with `npm install`.
 4. Create a local `.env` file using `.env.example` when provided, then set the
@@ -94,5 +151,5 @@ configuration files.
 ## Acknowledgements
 
 I am grateful to **FlyRank.ai** for the Backend AI Engineering internship and
-the opportunity to build practical web development projects as part of my
-learning journey.
+the opportunity to build practical projects while developing my backend and
+applied AI engineering skills.
